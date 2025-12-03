@@ -1,0 +1,96 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 35,
+    "margin": "5 20 0 20",
+    "modules-left": [
+        "custom/launcher",
+        "hyprland/window"
+    ],
+    "modules-center": [
+        "clock",
+        "custom/appicon",
+        "hyprland/workspaces"
+    ],
+
+    "modules-right": [
+        "pulseaudio",
+        "network",
+        "custom/bluetooth",
+        "battery"
+    ],
+
+    // ───────────── LEFT MODULES ─────────────
+    "custom/launcher": {
+        "format": "󰣇",
+        "tooltip": false
+    },
+
+    // ──────────────── WINDOW TITLE ─────────────
+
+    "hyprland/window": {
+        "icon":true,
+        "format": "{class}",
+        "max-length": 30,
+        "separate-outputs": true
+    }
+,
+    "custom/bluetooth": {
+     "exec": "~/.config/waybar/scripts/bluetooth.sh",
+   "interval": 1, 
+  // "tail":true, //
+  // "return-type": "string", //
+    "format": "{}",
+    "on-click": "blueberry"
+}
+
+,
+    // ───────────── CENTER ─────────────
+    "clock": {
+        "format": "{:%I:%M %p}",
+        "tooltip": false
+    },
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+           "active": "",
+           "default": ""     // Hollow circle
+        },
+        "sort-by-number": true,
+        "persistent-workspaces": {
+            "*": 6
+        }
+    },
+
+    // ───────────── RIGHT MODULES ─────────────
+    "pulseaudio": {
+        "format": "  {volume}%",
+    "format-muted": "  {volume}%",
+    "format-bluetooth": "  {volume}%",
+        "tooltip": false
+    },
+
+    "network": {
+
+        "format-wifi": "  {essid}",
+        "format-ethernet": "󰈁  Wired",
+        "format-disconnected": "󰖪  Offline",
+        "tooltip": false
+    },
+
+    "bluetooth": {
+    "format": "  {status}  ",
+    "format-connected": "  {device_alias}",
+    "format-disabled": "󰂯  Off",
+    "format-disconnected": "  On",
+    "on-click": "blueberry",
+    "tooltip": false
+    },
+
+    "battery": {
+        "format": "{icon}  {capacity}%",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip": false
+    }
+}

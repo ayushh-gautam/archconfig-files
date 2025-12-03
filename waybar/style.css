@@ -1,0 +1,89 @@
+/* ─────────────────────────────────────────
+      GLOBAL BAR
+─────────────────────────────────────────── */
+* {
+  padding: 0px;
+  margin: 0px;
+}
+
+#waybar {
+  background: transparent;
+}
+
+/* Default pill style for all modules */
+#custom-launcher,
+#window {
+  padding: 10px 15px 10px 12px;
+  background: rgba(18, 18, 18, 0.45);
+  border-radius: 60px;
+  color: #00c8ff;
+  text-shadow: 0 0 8px #00c8ff;
+  font-size: 18px;
+}
+#window {
+  margin-left: 20px;
+  text-shadow: none;
+}
+
+#clock,
+#pulseaudio,
+#network,
+#custom-bluetooth,
+#battery {
+  background: rgba(18, 18, 18, 0.45);
+  padding: 6px 14px;
+  margin: 0 6px;
+  border-radius: 20px;
+  color: #00c8ff;
+  font-size: 14.5px;
+  font-family: "Inter", "JetBrainsMono Nerd Font", "Roboto", sans-serif;
+}
+
+/* Remove spacing inside grouped modules (clock + workspaces)  */
+.modules-center {
+  margin: 0 6px;
+}
+
+/* ─────────────────────────────────────────
+      WORKSPACES (Circle Dots)
+─────────────────────────────────────────── */
+#workspaces {
+  background: rgba(18, 18, 18, 0.45);
+  padding: 6px 14px;
+  margin-left: 6px;
+  margin-right: 6px;
+  border-radius: 20px;
+  color: white;
+  font-size: 14px;
+  font-family: "Inter", "JetBrainsMono Nerd Font", sans-serif;
+}
+
+#workspaces button {
+  all: unset;
+  font-size: 20px;
+  padding-right: 20px;
+}
+
+/* inactive circles */
+#workspaces button:not(.active) {
+  color: rgba(255, 255, 255, 0.35);
+}
+
+/* active circle (bright) */
+#workspaces button.active {
+  color: #00c8ff; /* your cyan accent */
+  text-shadow: 0 0 8px #00c8ff;
+  transition: 0.2s ease;
+}
+
+/* Remove ugly underline */
+#workspaces button > * {
+  text-decoration: none;
+}
+
+/* ─────────────────────────────────────────
+      NOTIFICATION ICON
+─────────────────────────────────────────── */
+#custom-notifications {
+  font-size: 16px;
+}
